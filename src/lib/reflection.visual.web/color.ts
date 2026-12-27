@@ -34,6 +34,20 @@ export function fromHsv({ h, s, v }: ReturnType<typeof toHsv>) {
   }
   return '#' + channel(5) + channel(3) + channel(1)
 }
+
+// Use degrees and percentages for the editable HSL channels.
+export function toHsl({ h, s, v }: ReturnType<typeof toHsv>): [number, number, number] {
+  const l = v * (1 - s / 2)
+  const saturation = l === 0 || l === 1 ? 0 : (v - l) / Math.min(l, 1 - l)
+  return [h, saturation * 100, l * 100]
+}
+
+export function hslToHsv([h, saturation, lightness]: ReturnType<typeof toHsl>) {
+  const l = lightness / 100
+  const v = l + (saturation / 100) * Math.min(l, 1 - l)
+  return { h, s: v === 0 ? 0 : 2 * (1 - l / v), v }
+}
+
 export const defaultPalette = [
   ...[0.8, 0.6, 0.4, 0.2, 0, -0.1, -0.2, -0.35, -0.65].flatMap((tint) =>
     hues.map(
@@ -53,6 +67,8 @@ export function toHex(value: string) {
   // Browser serialization of the editor's inline colors.
   const rgb = value.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/i)
   if (!rgb) return ''
+  if (rgb.slice(1, 4).some((channel) => Number(channel) > 255)) return ''
+  if (rgb[4] && !(Number(rgb[4]) <= 1)) return ''
   return (
     '#' +
     rgb

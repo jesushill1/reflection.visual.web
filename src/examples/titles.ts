@@ -28,7 +28,7 @@ export const demoTitles: Record<string, [string, string]> = {
   SplitButton: ['头像、次级操作和禁用项', 'Avatar, alternate actions and disabled item'],
   Link: ['颜色、禁用和新窗口', 'Color, disabled and new window'],
   Combobox: ['紧凑筛选、禁用与同步', 'Compact filtering and synced value'],
-  Color: ['纵向色相条、调色板与不透明度', 'Vertical hue slider, palette and opacity'],
+  Color: ['色卡与 RGB / HSL 调色板', 'Swatches and RGB / HSL mixer'],
   Date: ['联动日期范围', 'Linked date range'],
   Time: ['时间范围、步长与只读', 'Limits, step and readonly'],
   Uploader: ['图片校验与本地模拟上传', 'Image validation and simulated upload'],

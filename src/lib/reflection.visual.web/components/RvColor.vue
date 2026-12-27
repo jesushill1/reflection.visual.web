@@ -25,7 +25,7 @@
       :popover="inline ? undefined : 'auto'"
       :aria-label="label"
       role="group"
-      class="w-84 rounded-lg border border-ink-200 bg-white p-3 text-ink-800"
+      class="w-68 rounded-lg border border-ink-200 bg-white p-2.5 text-ink-800"
       :class="[
         inline
           ? 'max-w-full'
@@ -34,26 +34,14 @@
       ]"
       @toggle="onToggle"
     >
-      <div v-if="inline || open" class="grid grid-cols-1 gap-3">
-        <div class="flex items-center gap-2">
-          <span class="h-8 w-10 rounded border border-ink-200" :style="checker">
+      <div v-if="inline || open" class="grid grid-cols-1 gap-2.5">
+        <div class="flex items-center gap-1.5">
+          <span class="size-8 shrink-0 rounded border border-ink-200" :style="checker">
             <span class="block size-full rounded-sm" :style="{ backgroundColor: value }" />
           </span>
-          <input
-            ref="field"
-            type="text"
-            :value="value.toUpperCase()"
-            :aria-label="label + ' HEX'"
-            :disabled="disable"
-            maxlength="9"
-            spellcheck="false"
-            class="h-8 min-w-0 flex-1 rounded border border-ink-200 px-2 font-mono uppercase focus:border-primary-500 focus:outline-none"
-            @change="enterHex"
-            @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
-          />
           <button
             v-if="eyeDropper"
-            class="size-8 shrink-0 rounded hover:bg-ink-100 focus-visible:outline-primary-500"
+            class="size-8 shrink-0 cursor-pointer rounded hover:bg-ink-100 focus-visible:outline-primary-500"
             type="button"
             :disabled="disable"
             :aria-label="label + ' eyedropper'"
@@ -62,9 +50,58 @@
           >
             <i aria-hidden="true" class="bi bi-eyedropper text-base" />
           </button>
+          <input
+            ref="field"
+            type="text"
+            :value="rgb.toUpperCase()"
+            :aria-label="label + ' RGB'"
+            :disabled="disable"
+            title="#RRGGBB / rgb(R, G, B)"
+            maxlength="32"
+            spellcheck="false"
+            class="h-8 min-w-0 flex-1 rounded border border-ink-200 px-2 font-mono uppercase focus:border-primary-500 focus:outline-none"
+            @change="enterRgb"
+            @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
+          />
+          <button
+            v-if="swatches.length"
+            type="button"
+            :disabled="disable"
+            :aria-label="label + ' ' + switchLabel"
+            :title="switchLabel"
+            class="size-8 shrink-0 cursor-pointer rounded hover:bg-ink-100 focus-visible:outline-primary-500"
+            @click="showMixer = !showMixer"
+          >
+            <i
+              aria-hidden="true"
+              class="bi text-base"
+              :class="mixing ? 'bi-grid-3x3-gap-fill' : 'bi-palette'"
+            />
+          </button>
         </div>
-        <div class="flex min-h-[calc(360px+2.5rem)] gap-3">
-          <div class="flex min-w-0 flex-1 flex-col gap-3">
+        <div
+          v-if="!mixing"
+          class="grid grid-cols-10 overflow-hidden rounded border border-ink-200"
+          @keydown="move"
+        >
+          <button
+            v-for="(swatch, i) in swatches"
+            :key="i"
+            type="button"
+            :title="swatch"
+            :aria-label="swatch"
+            :aria-pressed="value === swatch"
+            :tabindex="i === active ? 0 : -1"
+            class="grid h-6 cursor-pointer place-items-center hover:ring-2 hover:ring-inset hover:ring-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink-800 focus-visible:outline-none"
+            :style="{ backgroundColor: swatch, color: foreground(swatch) }"
+            :disabled="disable"
+            @click="update(swatch, 255, true)"
+          >
+            <i v-if="swatch === value" class="bi bi-check-lg" aria-hidden="true" />
+          </button>
+        </div>
+        <template v-else>
+          <div class="flex h-42 gap-2.5">
             <div
               role="slider"
               :tabindex="disable ? -1 : 0"
@@ -77,7 +114,7 @@
                 Math.round(hsv.v * 100) +
                 '% brightness'
               "
-              class="relative min-h-36 flex-1 touch-none cursor-crosshair rounded-md select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+              class="relative min-w-0 flex-1 touch-none cursor-crosshair rounded-md select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
               :style="{
                 background:
                   'linear-gradient(transparent, black), linear-gradient(to right, white, hsl(' +
@@ -98,86 +135,79 @@
                 }"
               />
             </div>
-            <div
-              v-if="swatches.length"
-              class="grid grid-cols-10 overflow-hidden rounded border border-ink-200"
-              @keydown="move"
-            >
-              <button
-                v-for="(swatch, i) in swatches"
-                :key="i"
-                type="button"
-                :title="swatch"
-                :aria-label="swatch"
-                :aria-pressed="rgb === swatch"
-                :tabindex="i === active ? 0 : -1"
-                class="grid aspect-square cursor-pointer place-items-center hover:ring-2 hover:ring-inset hover:ring-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink-800 focus-visible:outline-none"
-                :style="{ backgroundColor: swatch, color: foreground(swatch) }"
-                :disabled="disable"
-                @click="update(swatch, opacity, true)"
-              >
-                <i v-if="swatch === rgb" class="bi bi-check-lg" aria-hidden="true" />
-              </button>
-            </div>
+            <label v-if="alpha" class="flex w-8 shrink-0 flex-col items-center gap-1.5">
+              <span class="relative w-4 flex-1 rounded-full" :style="checker">
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  :value="percent"
+                  :disabled="disable"
+                  :aria-label="label + ' opacity'"
+                  :aria-valuetext="percent + '%'"
+                  aria-orientation="vertical"
+                  class="rv-color-bar absolute inset-0 size-full cursor-pointer appearance-none rounded-full focus-visible:outline-primary-500"
+                  :style="{ background: 'linear-gradient(to top, transparent, ' + rgb + ')' }"
+                  @input="update(rgb, alphaByte($event))"
+                  @change="emit('change', compose(rgb, alphaByte($event)))"
+                />
+              </span>
+              <output class="text-[11px] tabular-nums">{{ percent }}%</output>
+            </label>
           </div>
-          <label class="flex w-7 shrink-0 flex-col items-center gap-1.5">
+          <label class="flex h-5 items-center gap-2.5">
             <input
               type="range"
               min="0"
               max="360"
               step="1"
               :value="Math.round(hsv.h)"
-              aria-orientation="vertical"
               :aria-label="label + ' hue'"
               :aria-valuetext="Math.round(hsv.h) + '°'"
               :disabled="disable"
-              class="rv-color-bar h-0 w-5 flex-1 cursor-pointer appearance-none rounded-full focus-visible:outline-primary-500"
-              style="background: linear-gradient(to top, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)"
+              class="rv-color-bar h-4 min-w-0 flex-1 cursor-pointer appearance-none rounded-full focus-visible:outline-primary-500"
+              style="
+                background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+              "
               @input="changeHue"
               @change="emit('change', compose(fromHsv(hsv), opacity))"
             />
-            <output class="text-[11px] tabular-nums">{{ Math.round(hsv.h) }}°</output>
+            <output class="w-8 text-center text-[11px] tabular-nums"
+              >{{ Math.round(hsv.h) }}°</output
+            >
           </label>
-          <label v-if="alpha" class="flex w-7 shrink-0 flex-col items-center gap-1.5">
-            <span class="relative w-5 flex-1 rounded-full" :style="checker">
-              <input
-                type="range"
-                min="0"
-                max="100"
-                :value="percent"
-                :disabled="disable"
-                :aria-label="label + ' opacity'"
-                :aria-valuetext="percent + '%'"
-                aria-orientation="vertical"
-                class="rv-color-bar absolute inset-0 size-full cursor-pointer appearance-none rounded-full focus-visible:outline-primary-500"
-                :style="{ background: 'linear-gradient(to top, transparent, ' + rgb + ')' }"
-                @input="update(rgb, alphaByte($event))"
-                @change="emit('change', compose(rgb, alphaByte($event)))"
-              />
-            </span>
-            <output class="text-[11px] tabular-nums">{{ percent }}%</output>
-          </label>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <label
-            v-for="(channel, i) in ['R', 'G', 'B']"
-            :key="channel"
-            class="flex min-w-0 items-center gap-1 rounded border border-ink-200 pl-2 text-ink-500 focus-within:border-primary-500"
-            >{{ channel }}
-            <input
-              type="number"
-              min="0"
-              max="255"
-              step="1"
-              :value="rgbChannels[i]"
+          <div class="flex gap-1.5">
+            <select
+              v-model="format"
               :disabled="disable"
-              :aria-label="label + ' ' + channel"
-              class="h-8 min-w-0 flex-1 text-center text-ink-800 tabular-nums outline-none"
-              @change="changeChannel(i, $event)"
-              @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
-            />
-          </label>
-        </div>
+              :aria-label="label + ' color format'"
+              class="h-8 cursor-pointer rounded border border-ink-200 bg-white pl-1 font-medium focus:border-primary-500 focus:outline-none"
+            >
+              <option>RGB</option>
+              <option>HSL</option>
+            </select>
+            <label
+              v-for="(channel, i) in format"
+              :key="channel"
+              class="flex h-8 min-w-0 flex-1 items-center rounded border border-ink-200 px-1 text-ink-500 focus-within:border-primary-500"
+            >
+              {{ channel }}
+              <input
+                type="number"
+                min="0"
+                :max="channelMax[i]"
+                step="1"
+                :value="channelValues[i]"
+                :disabled="disable"
+                :aria-label="label + ' ' + channel"
+                class="min-w-0 flex-1 text-center text-ink-800 tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+                @change="changeChannel(i, $event)"
+                @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
+              />
+              <span v-if="format === 'HSL'" class="text-[10px]">{{ i === 0 ? '°' : '%' }}</span>
+            </label>
+          </div>
+        </template>
       </div>
     </div>
   </div>
@@ -186,7 +216,7 @@
 // Included Modules
 //==============================================================================
 import { computed, nextTick, ref, useId, watch } from 'vue'
-import { channels, defaultPalette, fromHsv, toHex, toHsv } from '../color'
+import { channels, defaultPalette, fromHsv, hslToHsv, toHex, toHsl, toHsv } from '../color'
 import { foreground } from '../theme'
 
 // Definitions
@@ -225,6 +255,8 @@ const trigger = ref<HTMLButtonElement>()
 const panel = ref<HTMLElement>()
 const field = ref<HTMLInputElement>()
 const open = ref(false)
+const showMixer = ref(false)
+const format = ref<'RGB' | 'HSL'>('RGB')
 
 // Functions
 //==============================================================================
@@ -235,8 +267,11 @@ function compose(color: string, byte: number) {
 // Computed
 const parsed = computed(() => toHex(model.value || '') || '#096edb')
 const rgb = computed(() => parsed.value.slice(0, 7))
-const rgbChannels = computed(() => channels(rgb.value))
 const hsv = ref(toHsv(rgb.value))
+const channelValues = computed(() =>
+  format.value === 'RGB' ? channels(rgb.value) : toHsl(hsv.value).map(Math.round),
+)
+const channelMax = computed(() => (format.value === 'RGB' ? [255, 255, 255] : [360, 100, 100]))
 const opacity = computed(() => (props.alpha ? parseInt(parsed.value.slice(7) || 'ff', 16) : 255))
 const percent = computed(() => Math.round((opacity.value * 100) / 255))
 const value = computed(() => compose(rgb.value, opacity.value))
@@ -249,6 +284,8 @@ const swatches = computed(() =>
     : defaultPalette,
 )
 const active = computed(() => Math.max(0, swatches.value.indexOf(rgb.value)))
+const mixing = computed(() => showMixer.value || !swatches.value.length)
+const switchLabel = computed(() => (mixing.value ? 'Show swatches' : 'Show color mixer'))
 // Methods
 function focus() {
   const target = trigger.value ?? field.value
@@ -274,17 +311,22 @@ function changeChannel(index: number, event: Event) {
   const input = event.target as HTMLInputElement
   const channel = input.valueAsNumber
   if (!Number.isFinite(channel)) {
-    input.value = String(rgbChannels.value[index])
+    input.value = String(channelValues.value[index])
     return
   }
-  const byte = Math.max(0, Math.min(255, Math.round(channel)))
-  const start = 1 + index * 2
-  input.value = String(byte)
-  update(
-    rgb.value.slice(0, start) + byte.toString(16).padStart(2, '0') + rgb.value.slice(start + 2),
-    opacity.value,
-    true,
-  )
+  const next = Math.max(0, Math.min(Number(input.max), Math.round(channel)))
+  input.value = String(next)
+  if (format.value === 'HSL') {
+    const hsl = toHsl(hsv.value)
+    hsl[index] = next
+    hsv.value = hslToHsv(hsl)
+    update(fromHsv(hsv.value), opacity.value, true)
+  } else {
+    const start = 1 + index * 2
+    const color =
+      rgb.value.slice(0, start) + next.toString(16).padStart(2, '0') + rgb.value.slice(start + 2)
+    update(color, opacity.value, true)
+  }
 }
 async function sample() {
   if (!eyeDropper) return
@@ -342,11 +384,11 @@ function adjustField(event: KeyboardEvent) {
   }
   event.preventDefault()
 }
-function enterHex(event: Event) {
+function enterRgb(event: Event) {
   const input = event.target as HTMLInputElement
   const hex = toHex(input.value.trim())
-  if (hex) update(hex.slice(0, 7), hex.length === 9 ? parseInt(hex.slice(7), 16) : 255, true)
-  input.value = value.value.toUpperCase()
+  if (hex.length === 7) update(hex, opacity.value, true)
+  input.value = (hex.length === 7 ? hex : rgb.value).toUpperCase()
 }
 function move(event: KeyboardEvent) {
   const delta: Record<string, number> = {
@@ -364,6 +406,7 @@ function move(event: KeyboardEvent) {
 async function onToggle() {
   open.value = !!panel.value?.matches(':popover-open')
   if (!open.value) return
+  showMixer.value = false
   await nextTick()
   position()
 }
@@ -396,6 +439,7 @@ function position() {
 watch(rgb, (color) => {
   if (fromHsv(hsv.value) !== color) hsv.value = toHsv(color, hsv.value.h)
 })
+watch(mixing, position, { flush: 'post' })
 watch(open, (visible, _, cleanup) => {
   if (!visible) return
   window.addEventListener('resize', position)
@@ -415,13 +459,19 @@ watch(
 <style lang="css"></style>
 <style lang="css" scoped>
 .rv-color-bar {
+  --thumb-width: 0.75rem;
+  --thumb-height: 1.25rem;
+}
+.rv-color-bar[aria-orientation='vertical'] {
+  --thumb-width: 1.25rem;
+  --thumb-height: 0.75rem;
   writing-mode: vertical-lr;
   direction: rtl;
 }
 .rv-color-bar::-webkit-slider-thumb {
   appearance: none;
-  width: 1.5rem;
-  height: 0.875rem;
+  width: var(--thumb-width);
+  height: var(--thumb-height);
   border-radius: 0.25rem;
   border: 2px solid white;
   box-shadow:
@@ -430,8 +480,8 @@ watch(
   background: transparent;
 }
 .rv-color-bar::-moz-range-thumb {
-  width: 1.5rem;
-  height: 0.875rem;
+  width: var(--thumb-width);
+  height: var(--thumb-height);
   border-radius: 0.25rem;
   border: 2px solid white;
   box-shadow:

@@ -101,8 +101,8 @@ export const extendedDocs = {
     ],
   },
   color: {
-    zh: '拖动右侧彩虹条选择色相，用方向键可逐度微调。在渐变区左右调整饱和度，上下调整明度。还可直接点选色块或输入 HEX、RGB。透明度条从底部全透明过渡到顶部完全不透明。',
-    en: 'Drag the vertical hue slider or use arrow keys for one-degree steps. In the gradient, move horizontally for saturation and vertically for brightness. Pick a swatch or enter HEX or RGB. Opacity runs from transparent at the bottom to opaque at the top.',
+    zh: '默认显示色卡，点选色块会将不透明度设为 100%。顶部可输入 #RRGGBB 或 rgb(R, G, B)。点击右上角的调色板图标，在渐变区调整饱和度和明度，用右侧滑条调整不透明度，用下方彩虹条选择色相。底部可切换 RGB 和 HSL 输入。',
+    en: 'The picker opens on swatches. Choosing one sets opacity to 100%. Enter #RRGGBB or rgb(R, G, B) at the top. Open the color mixer to adjust saturation and brightness in the gradient, opacity on the right and hue below. Switch between RGB and HSL inputs at the bottom.',
     rows: [
       [
         'modelValue',
@@ -117,11 +117,11 @@ export const extendedDocs = {
         'palette',
         'string[]',
         '10 × 10',
-        '自定义 HEX 色块，选色时保留当前不透明度',
-        'Custom HEX swatches preserve current opacity',
+        '自定义 HEX 色卡，忽略透明度。空数组仅显示调色板',
+        'Custom HEX swatches ignore alpha. An empty array shows only the mixer',
       ],
       ['#trigger', 'Slot', '—', '自定义按钮内容，接收 color', 'Button content with color'],
-      ['hidePopup()', 'void', '—', '关闭调色板', 'Close palette'],
+      ['hidePopup()', 'void', '—', '关闭选择器', 'Close picker'],
       ['@update:modelValue', 'string', '—', '值变化', 'Value changed'],
       ['label', 'string', '—', '标签或辅助名称', 'Label or accessible name'],
       ['hideValue', 'boolean', 'false', '隐藏色值', 'Hide HEX'],
