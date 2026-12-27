@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Manrope Variable', 'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC Variable', sans-serif;
+  --color-primary: #096edb;
+  --color-secondary: #6954bd;
+  --color-positive: #087849;
+  --color-negative: #c42b32;
+  --color-warning: #a25700;
+  --color-info: #006e92;
+  --color-primary-50: #edf5ff;
+  --color-primary-100: #daebff;
+  --color-primary-200: #b7d8ff;
+  --color-primary-500: #2584ed;
+  --color-primary-600: #096edb;
+  --color-primary-700: #075bbd;
+  --color-ink-50: #f7f9fc;
+  --color-ink-100: #eef2f7;
+  --color-ink-200: #e1e6ee;
+  --color-ink-300: #c4ccd8;
+  --color-ink-400: #8995a7;
+  --color-ink-500: #627086;
+  --color-ink-600: #48566b;
+  --color-ink-700: #344158;
+  --color-ink-800: #202c41;
+  --color-ink-900: #111d33;
+  --shadow-soft: 0 8px 30px -6px rgb(29 50 85 / 15%);
+}
