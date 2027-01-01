@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflection Visual · 图标对比</title>
+<style>
+  @font-face {font-family:Manrope;src:url('../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')}
+  * {box-sizing:border-box}
+  body {--page:#f2f5fa;--surface:white;--ink:#111d33;--muted:#586983;--line:#dfe7f1;--blue:#096edb;
+    margin:0 auto;padding:34px 24px;max-width:1160px;background:var(--page);color:var(--ink);
+    font:14px Manrope,"Segoe UI","Microsoft YaHei",sans-serif}
+  body.dark {--page:#0b1221;--surface:#15223a;--ink:#f7f9fc;--muted:#a4b9d6;--line:#2b3e5a;--blue:#66c6ff}
+  header,h2,footer,span,button,a {display:flex;align-items:center}
+  header {justify-content:space-between;gap:18px;padding-bottom:22px}
+  h1,h2,p {margin:0}
+  h1 {font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:-.04em}
+  p {margin-top:6px;color:var(--muted);font-size:13px}
+  main {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:16px}
+  article,button {background:var(--surface);border:1px solid var(--line);border-radius:16px}
+  article {padding:18px 20px 0}
+  button,a {cursor:pointer;gap:6px;border-radius:8px;font:inherit;font-size:13px;white-space:nowrap}
+  button {color:var(--ink);padding:9px 13px}
+  a {margin-left:auto;text-decoration:none;color:var(--muted);padding:5px 7px}
+  a:hover,button:hover {color:var(--blue);background:var(--page)}
+  h2 {gap:12px;font-size:15px;font-weight:600}
+  b {font-size:17px;font-weight:800;color:var(--blue)}
+  .hero {display:block;margin:16px auto 22px;width:144px;height:144px}
+  footer {border-top:1px solid var(--line);justify-content:space-between;min-height:70px;gap:10px}
+  span {font-size:14px;font-weight:800;gap:10px}
+  small {display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  @media(max-width:380px){body{padding:22px 12px}article{padding:14px 12px 0}span{gap:5px}small{gap:5px}}
+</style>
+<header>
+  <div><h1>Reflection Visual</h1><p>图标对比 · 侧栏 36 px / 浏览器标签 16 px</p></div>
+  <button type="button" aria-pressed="false">深色背景</button>
+</header>
+<main></main>
+<script>
+  const gradient = (id, x1, y1, x2, y2, ...colors) =>
+    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">
+      ${colors.map((color,i) => `<stop offset="${i/(colors.length-1)}" stop-color="#${color}"/>`).join('')}
+    </linearGradient>`
+  const water = gradient('water',25,10,73,90,'04e1ed','008dff','1642eb','3320c9')
+  const options = [
+    ['镜像波形',`
+      ${gradient('crest',50,14,50,58,'09e8ef','009cff','0754ed')}
+      ${gradient('valley',60,47,42,89,'2410c8','103ff2','009bff')}
+      <path fill="url(#valley)" d="M2 41C21 46 35 64 50 64S79 46 98 41C83 56 75 85 50 85S17 56 2 41Z"/>
+      <path fill="url(#crest)" d="M2 59C17 44 25 15 50 15S83 44 98 59C79 54 65 36 50 36S21 54 2 59Z"/>
+      <circle cx="50" cy="50" r="6.6" fill="#2446f6"/>`],
+    ['映射曲面',`
+      ${water}
+      <mask id="mesh">
+        <path fill="white" d="M3 84C11 62 13 40 18 22Q20 14 26 19C49 39 73 36 95 8Q98 5 97 10Q91 36 99 61Q100 64 97 62L83 55L66 89Q64 94 59 91Q30 69 5 86Q2 88 3 84Z"/>
+        <g stroke="black" stroke-width="2.25" fill="none">
+          <path d="M8 48Q21 34 40 39C59 44 72 39 99 51M4 77Q24 52 80 68M25 16L40 39Q49 32 58 29M40 39Q29 56 20 82M46 86Q65 37 78 24M83 56Q89 27 97 7"/>
+        </g>
+      </mask>
+      <path fill="url(#water)" mask="url(#mesh)" d="M0 0H100V100H0Z"/>`],
+    ['双层投影',`
+      ${gradient('low',12,67,89,68,'008ffb','133de8','3115b6')}
+      ${gradient('high',22,12,73,53,'04ebed','00acff','0754ed')}
+      <path id="plane" fill-rule="evenodd" fill="url(#low)" d="M4 64L43 44Q50 40 57 44L96 63Q102 67 96 70L57 91Q50 95 43 91L4 71Q-2 68 4 64ZM38 67a12 10 0 1 0 24 0a12 10 0 1 0-24 0Z"/>
+      <circle cx="50" cy="67" r="5.2" fill="#2144ff"/>
+      <path fill-rule="evenodd" fill="url(#high)" d="M4 30L43 10Q50 6 57 10L96 29Q102 33 96 36L57 57Q50 61 43 57L4 37Q-2 34 4 30ZM38 33a12 10 0 1 0 24 0a12 10 0 1 0-24 0Z"/>
+      <circle cx="50" cy="33" r="5.2" fill="#00dfea"/>`],
+    ['S 形函数',`
+      ${gradient('rise',8,78,92,22,'2320de','0967ff','00b7f5','00dce1')}
+      <path d="M10 78H17C54 78 46 22 83 22H90" stroke="url(#rise)" stroke-width="9.5" fill="none"/>
+      <circle cx="10" cy="78" r="8.5" fill="#2320de"/>
+      <circle cx="90" cy="22" r="8.5" fill="#00dce1"/>`],
+    ['空间三叶结',`
+      ${gradient('knot',50,13,50,74.5,'0485ff','1221bc','056af7','00deed','0485ff')}
+      <g fill="none" stroke="url(#knot)" stroke-width="16">
+        <path id="arc" d="M50 13C75 13 76 47 66 63C56 81 24 91 14.493 74.5"/>
+        <use href="#arc" transform="rotate(120 50 54)"/>
+        <use href="#arc" transform="rotate(240 50 54)"/>
+        <path d="M50 13C75 13 76 47 66 63"/>
+      </g>`],
+    ['空间轨道',`
+      ${water}
+      ${gradient('orbit',12,40,87,60,'00daed','008aff','123bec')}
+      <radialGradient id="orb" cx=".28" cy=".15" r=".85"><stop stop-color="#00caff"/><stop offset=".55" stop-color="#1146ff"/><stop offset="1" stop-color="#200cb1"/></radialGradient>
+      <g fill="none" stroke-width="8">
+        <ellipse cx="50" cy="50" rx="45" ry="20" stroke="url(#orbit)"/>
+        <ellipse cx="50" cy="50" rx="21" ry="45" stroke="url(#water)"/>
+        <path d="M5 50A45 20 0 0 0 50 70" stroke="url(#orbit)"/>
+      </g>
+      <circle cx="50" cy="50" r="11" fill="url(#orb)"/>`]
+  ]
+  for (const [index, [name, art]] of options.entries()) {
+    const letter = 'ABCDEF'[index]
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">${art}</svg>`
+    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+    const card = document.createElement('article')
+    card.innerHTML = `<h2><b>${letter}</b>${name}
+      <a href="${url}" download="reflection-${letter}.svg" aria-label="下载${name} SVG">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 2v8m-3-3 3 3 3-3m-9 4v3h12v-3"/></svg>SVG
+      </a></h2>
+      <img class="hero" alt="${name}" src="${url}">
+      <footer><span><img width="36" height="36" alt="" src="${url}">Reflection Visual</span>
+        <small><img width="16" height="16" alt="" src="${url}">16 px</small></footer>`
+    document.querySelector('main').append(card)
+  }
+  document.querySelector('button').onclick = function () {
+    const dark = document.body.classList.toggle('dark')
+    this.setAttribute('aria-pressed', String(dark))
+    this.textContent = dark ? '浅色背景' : '深色背景'
+  }
+</script>
+</html>
