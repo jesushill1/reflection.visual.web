@@ -1,3 +1,4 @@
+import type { RouteLocationRaw } from 'vue-router'
 import type { RvTone } from './theme'
 
 export interface RvDateTimeProps {
@@ -60,6 +61,14 @@ export type RvEditorTool =
 
 export type RvEditorToolbar = readonly (RvEditorTool | readonly RvEditorTool[])[]
 
+interface RvLabeledItem {
+  value: string
+  label: string
+  icon?: string
+  badge?: string | number
+  disabled?: boolean
+}
+
 export interface RvTabItem {
   value: string
   label: string
@@ -74,13 +83,11 @@ export interface RvTreeNode {
   disabled?: boolean
   children?: RvTreeNode[]
 }
-export interface RvNavItem {
-  value: string
-  label: string
-  icon?: string
-  disabled?: boolean
+export interface RvNavItem extends RvLabeledItem {
+  to?: RouteLocationRaw
+  href?: string
 }
-export interface RvMenuItem extends RvNavItem {
+export interface RvMenuItem extends Omit<RvLabeledItem, 'badge'> {
   avatar?: string
   caption?: string
   separator?: boolean

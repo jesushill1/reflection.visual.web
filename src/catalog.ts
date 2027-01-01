@@ -51,6 +51,8 @@ export const components = [
   { name: 'List', zh: '列表', group: 2, key: 'list' },
   { name: 'ListItem', zh: '列表项', group: 2, key: 'list-item' },
   { name: 'Navbar', zh: '导航栏', group: 3, key: 'navbar' },
+  { name: 'NavigationRail', zh: '侧边导航栏', group: 3, key: 'navigation-rail' },
+  { name: 'AppBar', zh: '应用栏', group: 3, key: 'app-bar' },
   { name: 'Toolbar', zh: '工具栏', group: 3, key: 'toolbar' },
   { name: 'RadialGauge', zh: '指针仪表', group: 5, key: 'radial-gauge' },
   { name: 'CircularGauge', zh: '环形仪表', group: 5, key: 'circular-gauge' },

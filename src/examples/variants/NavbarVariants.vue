@@ -1,37 +1,37 @@
 <template>
-  <div class="flex gap-4">
-    <RvNavbar
-      vertical
-      v-model="page"
-      :items="[
-        { label: 'Home', value: 'Home', icon: 'house' },
-        { label: 'Inbox', value: 'Inbox', icon: 'inbox' },
-        { label: 'Admin', value: 'Admin', disabled: true },
-      ]"
-    />
-    <div class="flex-1 rounded-lg bg-white p-3">{{ page }}</div>
-  </div>
+  <RvNavbar
+    label="Component docs"
+    :items="[
+      { label: 'Navbar', value: 'navbar', to: '/components/navbar', icon: 'menu-button-wide' },
+      { label: 'Rail', value: 'rail', to: { name: 'navigation-rail' }, icon: 'layout-sidebar' },
+      { label: 'API', value: 'api', href: '#api', icon: 'link-45deg' },
+      { label: 'Admin', value: 'admin', disabled: true },
+    ]"
+  />
 </template>
 <script setup lang="ts">
 // Included Modules
 //==============================================================================
-import { ref } from 'vue'
 import { RvNavbar } from '@/lib/reflection.visual.web'
 
 // Definitions
 //==============================================================================
 // Props
+
 // Emits
+
 // Constants
+
 // Stores
 // Refs
-const page = ref('Home')
 
 // Functions
 //==============================================================================
 // Helpers
 // Computed
+
 // Methods
+
 // Event Handlers
 
 // Lifecycle Hooks
