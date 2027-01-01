@@ -112,16 +112,26 @@ export function getSupplementalApi(component: ComponentApiKey, locale: string) {
           type: 'string',
           default: 'value',
           description: zh
-            ? '激活标签变化时触发，包含新标签值。'
-            : 'Emitted with the new value when the active tab changes.',
+            ? '用户激活标签时触发，重复选择当前标签也会触发。'
+            : 'Emitted on user activation, including reselecting the active tab.',
         },
       ],
       slots: [
         defaultSlot(
-          '自定义当前面板内容。',
-          'Custom content for the active panel.',
+          '内嵌面板，可直接放置其它控件。使用独立 RvTabPanels 时请省略。',
+          'Inline panel with custom controls. Omit when using separate RvTabPanels.',
           '{ value, item }',
         ),
+        {
+          name: '#start',
+          type: 'Slot',
+          description: zh ? '固定在标签列表之前。' : 'Fixed before the tab list.',
+        },
+        {
+          name: '#end',
+          type: 'Slot',
+          description: zh ? '固定在标签列表和下拉按钮之后。' : 'Fixed after the list and dropdown.',
+        },
       ],
     },
   }

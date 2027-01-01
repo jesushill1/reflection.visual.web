@@ -69,10 +69,7 @@ interface RvLabeledItem {
   disabled?: boolean
 }
 
-export interface RvTabItem {
-  value: string
-  label: string
-  disabled?: boolean
+export interface RvTabItem extends RvLabeledItem {
   content?: string
 }
 

@@ -455,6 +455,48 @@ export const extendedDocs = {
       ['#side', 'Slot', '—', '末尾区域', 'Trailing'],
     ],
   },
+  'tab-panels': {
+    zh: '在 RvTabPanels 下直接放置 RvTabPanel，用 name 匹配 v-model。可以与 RvTabs 共用同一个 v-model，也可以单独使用。只挂载当前面板的内容，需保留的表单值请放在父组件中。',
+    en: 'Place RvTabPanel children inside RvTabPanels. Each name matches a v-model value. Share the model with RvTabs or use panels on their own. Only the active content is mounted. Keep persistent form values in the parent.',
+    rows: [
+      ['modelValue', 'string', '—', '当前面板名，必填。', 'Required name of the active panel.'],
+      [
+        'group',
+        'string',
+        '—',
+        '与 RvTabs 使用相同的页面内唯一标识，为标签和面板关联无障碍属性。',
+        'Use the same unique group as RvTabs for ARIA relationships.',
+      ],
+      [
+        'RvTabPanel · name',
+        'string',
+        '—',
+        '必填，同组内唯一。与 RvTabs 配合时，填写对应标签的 value。',
+        'Required and unique within the group. Match the tab value when using RvTabs.',
+      ],
+      [
+        '@update:modelValue',
+        'string',
+        '—',
+        '在子面板中调用 select(name) 时更新绑定值。',
+        'Updates the model when a child panel calls select(name).',
+      ],
+      [
+        '#default · RvTabPanels',
+        'Slot',
+        '—',
+        '放置 RvTabPanel 子组件，支持 v-for。没有匹配项时内容为空。',
+        'RvTabPanel children, including those rendered with v-for. No match renders no content.',
+      ],
+      [
+        '#default · RvTabPanel',
+        'Slot',
+        '{ value, select }',
+        '直接放置文本、表单或自定义组件。可选用 value 读取面板名，或调用 select(name) 切换。',
+        'Text, forms or custom components. Optionally read the panel name via value or switch panels with select(name).',
+      ],
+    ],
+  },
   navbar: {
     zh: '水平排列页面入口，可放入 RvAppBar。配置 to 后由 Vue Router 管理跳转和高亮。侧边导航请用 RvNavigationRail，页内面板切换请用 RvTabs。',
     en: 'Horizontal page navigation for use alone or inside RvAppBar. Vue Router handles links with to and highlights the current page. Use RvNavigationRail for side navigation and RvTabs for local panels.',

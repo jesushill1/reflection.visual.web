@@ -20,6 +20,7 @@ export const components = [
   { name: 'Chip', zh: '标签', group: 2, key: 'chip' },
   { name: 'LinearProgress', zh: '进度条', group: 4, key: 'linear-progress' },
   { name: 'Tabs', zh: '标签页', group: 3, key: 'tabs' },
+  { name: 'TabPanels', zh: '标签面板', group: 3, key: 'tab-panels' },
   { name: 'Breadcrumbs', zh: '面包屑', group: 3, key: 'breadcrumbs' },
   { name: 'Pagination', zh: '分页', group: 3, key: 'pagination' },
   { name: 'Tree', zh: '树形控件', group: 3, key: 'tree' },

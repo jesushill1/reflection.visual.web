@@ -2,7 +2,7 @@
   <ComponentPage
     :title="componentTitle(item, zh)"
     :description="zh ? doc.zh : doc.en"
-    :import-name="'Rv' + item.name"
+    :import-name="key === 'tab-panels' ? 'RvTabs, RvTabPanels, RvTabPanel' : 'Rv' + item.name"
   >
     <DocsSections>
       <template #examples>

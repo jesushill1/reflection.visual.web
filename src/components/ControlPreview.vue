@@ -70,17 +70,17 @@
   <div v-else-if="control === 'linear-progress'" class="flex w-full max-w-52 items-center gap-3">
     <RvLinearProgress rounded :value="0.72" /><span class="text-sm">72%</span>
   </div>
-  <div v-else-if="control === 'tabs'" class="max-w-full">
-    <RvTabs
-      v-model="tab"
-      variant="segmented"
-      :items="[
-        { value: 'a', label: zh ? '概览' : 'Info' },
-        { value: 'b', label: zh ? '详情' : 'Details' },
-        { value: 'c', label: zh ? '更多' : 'More' },
-      ]"
-    />
-  </div>
+  <RvTabs
+    v-else-if="control === 'tabs'"
+    class="max-w-full"
+    v-model="tab"
+    variant="segmented"
+    :items="[
+      { value: 'a', label: zh ? '概览' : 'Info', icon: 'grid' },
+      { value: 'b', label: zh ? '详情' : 'Details', badge: 3 },
+      { value: 'c', label: zh ? '更多' : 'More' },
+    ]"
+  />
   <RvBreadcrumbs
     v-else-if="control === 'breadcrumbs'"
     :items="[
