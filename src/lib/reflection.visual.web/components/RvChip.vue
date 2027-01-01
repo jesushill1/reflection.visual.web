@@ -10,7 +10,7 @@
       class="rounded-full px-0.5 text-xs hover:bg-ink-200"
       @click="onRemove"
     >
-      <i class="bi bi-x-lg" /></button
+      <i class="bi bi-x-lg" aria-hidden="true" /></button
   ></span>
 </template>
 <script setup lang="ts">

@@ -19,7 +19,7 @@
       @dragleave="drag = false"
       @drop.prevent="drop"
     >
-      <i class="bi bi-cloud-arrow-up text-lg text-primary-600" />{{ label }}
+      <i class="bi bi-cloud-arrow-up text-lg text-primary-600" aria-hidden="true" />{{ label }}
     </button>
     <ul class="divide-y divide-ink-200">
       <li v-for="(file, i) in files" :key="i" class="flex items-center gap-2 py-1">
@@ -32,20 +32,20 @@
           :aria-label="'Remove ' + file.name"
           @click="remove(i)"
         >
-          <i class="bi bi-x-lg" />
+          <i class="bi bi-x-lg" aria-hidden="true" />
         </button>
       </li>
     </ul>
-    <div v-if="files.length && uploadFn" class="mt-2">
-      <RvButton
-        size="sm"
-        :loading="busy"
-        :disable="disable"
-        icon="upload"
-        :label="uploadLabel"
-        @click="upload"
-      />
-    </div>
+    <RvButton
+      v-if="files.length && uploadFn"
+      class="mt-2"
+      size="sm"
+      :loading="busy"
+      :disable="disable"
+      icon="upload"
+      :label="uploadLabel"
+      @click="upload"
+    />
     <p
       v-if="status"
       role="status"

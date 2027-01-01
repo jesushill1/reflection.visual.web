@@ -18,23 +18,13 @@
 // Included Modules
 //==============================================================================
 import { ref } from 'vue'
+import type { RvDateTimeProps } from '../types'
 
 // Definitions
 //==============================================================================
 // Props
 defineOptions({ name: 'RvDate' })
-withDefaults(
-  defineProps<{
-    min?: string
-    max?: string
-    step?: number
-    label?: string
-    dense?: boolean
-    disable?: boolean
-    readonly?: boolean
-  }>(),
-  { label: 'Date' },
-)
+withDefaults(defineProps<RvDateTimeProps>(), { label: 'Date' })
 const model = defineModel<string>({ default: '' })
 
 // Emits

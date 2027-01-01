@@ -18,6 +18,7 @@
             <button v-if="col.sortable" type="button" @click="sort(col.name)">
               {{ col.label }}
               <i
+                aria-hidden="true"
                 class="bi text-xs"
                 :class="
                   order === col.name ? (desc ? 'bi-arrow-down' : 'bi-arrow-up') : 'bi-arrow-down-up'

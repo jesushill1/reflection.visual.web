@@ -1,5 +1,15 @@
 import type { RvTone } from './theme'
 
+export interface RvDateTimeProps {
+  min?: string
+  max?: string
+  step?: number
+  label?: string
+  dense?: boolean
+  disable?: boolean
+  readonly?: boolean
+}
+
 export interface RvSignalProps {
   signal: string
   value?: number | string | null

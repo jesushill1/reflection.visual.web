@@ -11,7 +11,7 @@
       :aria-label="previousLabel"
       @click="set(model - 1)"
     >
-      <i class="bi bi-chevron-left text-xs" />
+      <i class="bi bi-chevron-left text-xs" aria-hidden="true" />
     </button>
     <button
       v-for="n in pages"
@@ -34,7 +34,7 @@
       :aria-label="nextLabel"
       @click="set(model + 1)"
     >
-      <i class="bi bi-chevron-right text-xs" />
+      <i class="bi bi-chevron-right text-xs" aria-hidden="true" />
     </button>
   </nav>
 </template>

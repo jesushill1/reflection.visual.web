@@ -27,7 +27,7 @@
       @mousedown.prevent
       @click="toggle"
     >
-      <i class="bi bi-chevron-down text-xs" />
+      <i class="bi bi-chevron-down text-xs" aria-hidden="true" />
     </button>
     <ul
       v-show="open"

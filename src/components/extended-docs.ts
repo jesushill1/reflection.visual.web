@@ -27,6 +27,23 @@ const gaugeRows: Entry['rows'] = [
   ['color', 'RvTone', 'primary', '仪表语义色', 'Semantic tone'],
   ['dense', 'boolean', 'false', '紧凑尺寸', 'Compact size'],
 ]
+function dateTimeRows(label: string, step: Entry['rows'][number]): Entry['rows'] {
+  return [
+    ['modelValue', 'string', "''", '绑定值', 'Bound value'],
+    ['@update:modelValue', 'string', '—', '值变化', 'Value changed'],
+    ['label', 'string', label, '标签或辅助名称', 'Label or accessible name'],
+    ['min', 'string', '—', '最小值', 'Minimum'],
+    ['max', 'string', '—', '最大值', 'Maximum'],
+    step,
+    ['dense', 'boolean', 'false', '紧凑间距', 'Compact spacing'],
+    ['disable', 'boolean', 'false', '禁用交互', 'Disabled'],
+    ['readonly', 'boolean', 'false', '只读', 'Read only'],
+    ['@change', 'string', '—', '提交值', 'Committed value'],
+    ['focus()', 'void', '—', '获取焦点', 'Focus'],
+    ['showPopup()', 'void', '—', '打开选择器', 'Open picker'],
+  ]
+}
+
 export const extendedDocs = {
   icon: {
     zh: '在入口引入 bootstrap-icons/font/bootstrap-icons.css，传入图标名即可。按钮支持 icon、icon-right 和 avatar，菜单项和列表项支持 icon 和 avatar。纯图标按钮应提供 aria-label。',
@@ -135,38 +152,12 @@ export const extendedDocs = {
   date: {
     zh: '使用原生日期输入，支持最早与最晚日期。',
     en: 'Choose a date within optional limits.',
-    rows: [
-      ['modelValue', 'string', "''", '绑定值', 'Bound value'],
-      ['@update:modelValue', 'string', '—', '值变化', 'Value changed'],
-      ['label', 'string', '—', '标签或辅助名称', 'Label or accessible name'],
-      ['min', 'string', '—', '最小值', 'Minimum'],
-      ['max', 'string', '—', '最大值', 'Maximum'],
-      ['step', 'number', '1', '步长（天）', 'Step in days'],
-      ['dense', 'boolean', 'false', '紧凑间距', 'Compact spacing'],
-      ['disable', 'boolean', 'false', '禁用交互', 'Disabled'],
-      ['readonly', 'boolean', 'false', '只读', 'Read only'],
-      ['@change', 'string', '—', '提交值', 'Committed value'],
-      ['focus()', 'void', '—', '获取焦点', 'Focus'],
-      ['showPopup()', 'void', '—', '打开选择器', 'Open picker'],
-    ],
+    rows: dateTimeRows('Date', ['step', 'number', '1', '步长（天）', 'Step in days']),
   },
   time: {
     zh: '使用原生时间输入，支持限定时间范围和秒级步长。',
     en: 'Choose a time with optional limits and a step in seconds.',
-    rows: [
-      ['modelValue', 'string', "''", '绑定值', 'Bound value'],
-      ['@update:modelValue', 'string', '—', '值变化', 'Value changed'],
-      ['label', 'string', '—', '标签或辅助名称', 'Label or accessible name'],
-      ['min', 'string', '—', '最小值', 'Minimum'],
-      ['max', 'string', '—', '最大值', 'Maximum'],
-      ['step', 'number', '60', '步长（秒）', 'Step in seconds'],
-      ['dense', 'boolean', 'false', '紧凑间距', 'Compact spacing'],
-      ['disable', 'boolean', 'false', '禁用交互', 'Disabled'],
-      ['readonly', 'boolean', 'false', '只读', 'Read only'],
-      ['@change', 'string', '—', '提交值', 'Committed value'],
-      ['focus()', 'void', '—', '获取焦点', 'Focus'],
-      ['showPopup()', 'void', '—', '打开选择器', 'Open picker'],
-    ],
+    rows: dateTimeRows('Time', ['step', 'number', '60', '步长（秒）', 'Step in seconds']),
   },
   uploader: {
     zh: '通过选择或拖放添加文件。传入 uploadFn 接入上传服务，默认只在本地选取文件。',
