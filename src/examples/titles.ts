@@ -24,7 +24,7 @@ export const demoTitles: Record<string, [string, string]> = {
   Spinner: ['尺寸和加载按钮', 'Size scale and loading button'],
   Skeleton: ['组合占位与动画开关', 'Placeholder layout and animation'],
   Icon: ['图标名称、尺寸与图标按钮', 'Icon names, sizing and buttons'],
-  ButtonGroup: ['纵向工具组与紧凑模式', 'Vertical and compact tool groups'],
+  ButtonGroup: ['描边、分隔线与排列方向', 'Outlines, dividers and orientation'],
   SplitButton: ['头像、次级操作和禁用项', 'Avatar, alternate actions and disabled item'],
   Link: ['颜色、禁用和新窗口', 'Color, disabled and new window'],
   Combobox: ['紧凑筛选、禁用与同步', 'Compact filtering and synced value'],

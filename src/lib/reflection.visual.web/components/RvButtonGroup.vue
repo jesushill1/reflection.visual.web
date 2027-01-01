@@ -1,12 +1,16 @@
 <template>
   <div
     role="group"
-    class="inline-flex max-w-full items-stretch rounded-md [&_button]:rounded-none! [&_button]:focus-visible:z-10"
+    class="rv-btn-group isolate inline-flex max-w-full items-stretch rounded-md [&>button]:rounded-none! [&>button]:shadow-none [&>button:focus-visible]:z-10!"
     :class="[
       vertical
-        ? 'flex-col [&_button:first-child]:rounded-t-md! [&_button:last-child]:rounded-b-md! [&_button+button]:border-t-ink-300'
-        : '[&_button:first-child]:rounded-l-md! [&_button:last-child]:rounded-r-md! [&_button+button]:border-l-ink-300',
-      dense ? '[&_button]:min-h-7! [&_button]:px-2!' : '',
+        ? 'flex-col [&>button:first-child]:rounded-t-md! [&>button:last-child]:rounded-b-md! [&>.rv-btn+.rv-btn]:-mt-px'
+        : '[&>button:first-child]:rounded-s-md! [&>button:last-child]:rounded-e-md! [&>.rv-btn+.rv-btn]:-ms-px',
+      dense && '[&>button]:min-h-7! [&>button]:px-2!',
+      divider &&
+        (vertical
+          ? '[&>button+button:not(.rv-btn--outline,.rv-btn--secondary)]:border-t-current/35'
+          : '[&>button+button:not(.rv-btn--outline,.rv-btn--secondary)]:border-s-current/35'),
     ]"
   >
     <slot />
@@ -20,7 +24,7 @@
 //==============================================================================
 // Props
 defineOptions({ name: 'RvButtonGroup' })
-defineProps<{ vertical?: boolean; dense?: boolean }>()
+defineProps<{ vertical?: boolean; dense?: boolean; divider?: boolean }>()
 
 // Emits
 // Constants
@@ -41,4 +45,13 @@ defineProps<{ vertical?: boolean; dense?: boolean }>()
 //==============================================================================
 </script>
 <style lang="css"></style>
-<style lang="css" scoped></style>
+<style lang="css" scoped>
+/* Keep the shared edge above a neighboring fill or optional divider. */
+.rv-btn-group > :deep(:is(.rv-btn--outline, .rv-btn--secondary)) {
+  z-index: 1;
+
+  &:enabled:hover {
+    z-index: 2;
+  }
+}
+</style>

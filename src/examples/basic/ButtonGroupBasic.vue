@@ -1,13 +1,15 @@
 <template>
-  <RvButtonGroup dense
-    ><RvButton
+  <RvButtonGroup dense aria-label="Text alignment">
+    <RvButton
       v-for="align in ['left', 'center', 'right']"
       :key="align"
       :aria-label="align"
+      :aria-pressed="value === align"
       :icon="'text-' + align"
       :variant="value === align ? 'primary' : 'outline'"
       @click="value = align"
-  /></RvButtonGroup>
+    />
+  </RvButtonGroup>
 </template>
 <script setup lang="ts">
 // Included Modules

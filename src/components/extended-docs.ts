@@ -55,11 +55,18 @@ export const extendedDocs = {
     ],
   },
   'button-group': {
-    zh: '把相关操作组合在一起，支持紧凑和纵向排列。',
-    en: 'Group related actions horizontally or vertically.',
+    zh: '相邻的描边按钮共用一条边框。同色实心按钮可在 RvButtonGroup 上添加 divider 来区分各项。',
+    en: 'Adjacent outline buttons share a border. Add divider to RvButtonGroup to separate solid buttons of the same color.',
     rows: [
       ['vertical', 'boolean', 'false', '纵向排列', 'Vertical layout'],
       ['dense', 'boolean', 'false', '紧凑间距', 'Compact spacing'],
+      [
+        'divider',
+        'boolean',
+        'false',
+        '在按钮之间显示分隔线，纵向排列时显示横线。已有描边处不重复绘制。',
+        'Show a line between buttons, horizontal in vertical groups. Existing outlines stay single.',
+      ],
       ['#default', 'Slot', '—', '内容', 'Contents'],
     ],
   },

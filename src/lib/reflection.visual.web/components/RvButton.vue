@@ -13,9 +13,10 @@
         v-else-if="icon"
         :name="icon"
     /></slot>
-    <span v-if="$slots.default || label" class="inline-flex items-center"
-      ><slot>{{ label }}</slot></span
-    >
+    <span v-if="$slots.default" class="inline-flex items-center">
+      <slot>{{ label }}</slot>
+    </span>
+    <template v-else>{{ label }}</template>
     <slot name="trailing"><RvIcon v-if="iconRight" :name="iconRight" /></slot>
   </button>
 </template>
