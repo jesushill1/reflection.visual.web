@@ -52,6 +52,7 @@ export const demoTitles: Record<string, [string, string]> = {
   NavigationRail: ['侧边路由与禁用项', 'Side navigation and disabled items'],
   AppBar: ['组合导航栏和分隔线', 'Navigation and separators'],
   Toolbar: ['标题与两端操作区', 'Title and action slots'],
+  Ribbon: ['示波器 · 自适应分组与通道工具', 'Scope · Responsive groups and contextual tools'],
   color: ['文字、透明度与交互状态', 'Text, opacity and interactive states'],
   theme: ['语义工具类与局部主色', 'Semantic utilities and local overrides'],
   typography: ['等宽字体 font-mono 与表格数字', 'Monospace and tabular numerals'],

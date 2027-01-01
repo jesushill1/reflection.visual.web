@@ -30,6 +30,9 @@ export interface RvGaugeProps {
 }
 
 export type RvSize = 'sm' | 'md' | 'lg'
+export type RvRibbonMode = 'classic' | 'simplified' | 'collapsed'
+export type RvRibbonOverflow = 'auto' | 'always' | 'never'
+export type RvRibbonLabels = Record<RvRibbonMode | 'mode' | 'more' | 'tabs', string>
 export type RvButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
 
 export type RvEditorTool =
