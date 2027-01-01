@@ -69,7 +69,7 @@
             <RvSelect
               v-model="appearance.font"
               :aria-label="zh ? '字体' : 'Font family'"
-              :options="Object.keys(fonts)"
+              :options="fontOptions(zh)"
             />
           </div>
         </div>
@@ -146,7 +146,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { setLocale } from '@/i18n'
 import { components, groups, styles, componentTitle, componentPath } from '@/catalog'
-import { listMode, appearance, fonts, resetAppearance } from '@/preferences'
+import { listMode, appearance, fontOptions, resetAppearance } from '@/preferences'
 import {
   RvColor,
   RvSlider,

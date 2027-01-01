@@ -192,7 +192,7 @@ const content: Record<'zh' | 'en', Record<StyleKey, GuideContent>> = {
     typography: {
       title: 'Typography 排版',
       description:
-        '排版建立内容层级。Manrope 用于拉丁字符与数字，Noto Sans SC 负责中文；正文保持 16px 与舒适行高。',
+        '默认使用系统原生无衬线字体，Windows 上的英文优先使用 Segoe UI。可在设置中切换字体。根字号默认为 16px，此时 text-sm 为 14px。',
       exampleTitle: '字体阶与行高',
       exampleDescription:
         '使用 Tailwind 的 text-*、font-*、leading-* 与 tracking-* 组合，不为每个页面新建字体类。',
@@ -430,7 +430,7 @@ const content: Record<'zh' | 'en', Record<StyleKey, GuideContent>> = {
     typography: {
       title: 'Typography',
       description:
-        'Typography establishes content hierarchy. Manrope handles Latin text and numerals, while Noto Sans SC covers Chinese. Body copy stays at 16px with generous leading.',
+        'The native font stack uses the system sans-serif font, with Segoe UI for English on Windows. You can change the font in Settings. At the default root size of 16px, text-sm renders at 14px.',
       exampleTitle: 'Type scale and leading',
       exampleDescription:
         'Combine Tailwind text-*, font-*, leading-*, and tracking-* utilities instead of creating page-specific font classes.',
