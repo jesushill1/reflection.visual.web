@@ -10,7 +10,7 @@ export type ComponentApiKey = 'button' | 'input' | 'radio' | 'checkbox' | 'switc
 export function getSupplementalApi(component: ComponentApiKey, locale: string) {
   const zh = locale === 'zh'
   const modelEvent = (type: string): ApiRow => ({
-    name: '@update:model-value',
+    name: '@update:modelValue',
     type,
     default: 'v-model',
     description: zh
@@ -18,7 +18,7 @@ export function getSupplementalApi(component: ComponentApiKey, locale: string) {
       : 'Emitted when the value changes to synchronize modelValue.',
   })
   const defaultSlot = (descriptionZh: string, descriptionEn: string, defaults = '—'): ApiRow => ({
-    name: 'default',
+    name: '#default',
     type: 'Slot',
     default: defaults,
     description: zh ? descriptionZh : descriptionEn,
@@ -43,13 +43,13 @@ export function getSupplementalApi(component: ComponentApiKey, locale: string) {
       slots: [
         defaultSlot('按钮文字或自定义内容。', 'Button text or custom content.'),
         {
-          name: 'leading',
+          name: '#leading',
           type: 'Slot',
           default: '—',
           description: zh ? '标签前的图标或内容。' : 'Icon or content before the label.',
         },
         {
-          name: 'trailing',
+          name: '#trailing',
           type: 'Slot',
           default: '—',
           description: zh ? '标签后的图标或内容。' : 'Icon or content after the label.',
@@ -71,7 +71,7 @@ export function getSupplementalApi(component: ComponentApiKey, locale: string) {
       ],
       slots: [
         {
-          name: 'prefix',
+          name: '#prefix',
           type: 'Slot',
           default: '—',
           description: zh
@@ -79,7 +79,7 @@ export function getSupplementalApi(component: ComponentApiKey, locale: string) {
             : 'Prefix icon or content inside the field.',
         },
         {
-          name: 'suffix',
+          name: '#suffix',
           type: 'Slot',
           default: '—',
           description: zh

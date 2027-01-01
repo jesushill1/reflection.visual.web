@@ -1,6 +1,5 @@
 import type { ControlKey } from '@/catalog'
-
-type Builtin = 'button' | 'input' | 'radio' | 'checkbox' | 'switch' | 'tabs'
+import type { ComponentApiKey } from './api-content'
 import { extendedDocs } from './extended-docs'
 export type Entry = {
   zh: string
@@ -9,7 +8,7 @@ export type Entry = {
   initial?: string
   rows: [name: string, type: string, defaultValue: string, zh: string, en: string][]
 }
-export const docs: Record<Exclude<ControlKey, Builtin>, Entry> = {
+export const docs: Record<Exclude<ControlKey, ComponentApiKey>, Entry> = {
   ...extendedDocs,
   select: {
     zh: '选择一个选项，支持字符串和带标签的选项对象。',
